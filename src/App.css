@@ -1,38 +1,92 @@
-.App {
-  text-align: center;
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.sidebar {
+  width: 280px;
+
+  background-color: #000;
+  color: white;
+  padding: 1rem 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.main-content {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  overflow: hidden;
+  background: #f9f9f9;
+  padding: 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+.quick-action {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.quick-action input,
+.quick-action select {
+  margin: 4px 0;
+  padding: 8px;
+  width: 100%;
+}
+
+.quick-action table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+.quick-action th,
+.quick-action td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+.product-list {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  padding-right: 0.5rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Remove blue border from focused inputs and selects */
+input:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #ced4da !important; /* light gray default border */
+}
+
+.horizontal-scroll {
+ 
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+
+.product-hover {
+  transition: border 0.2s ease;
+}
+
+.product-hover:hover {
+  border: 2px solid red;
+  padding: 5px;
+  border-radius: 5px;
 }
